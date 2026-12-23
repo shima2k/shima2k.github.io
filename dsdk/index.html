@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cổng tra cứu thí sinh | Trường Cao đẳng Nông nghiệp Nam Bộ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div >
+      <img
+  src="https://shima2k.github.io/dk/logo.jpeg"
+  alt="Logo Trường Cao đẳng Nông nghiệp Nam Bộ"
+  class="school-logo"
+>
+    </div>
+    <div class="brand-text"><strong>TRƯỜNG CAO ĐẲNG NÔNG NGHIỆP NAM BỘ</strong><b>TRUNG TÂM NGOẠI NGỮ – TIN HỌC</b></div>
+  </div>
+  <div class="top-title"><span class="cap">🎓</span><strong>Cổng tra cứu thí sinh</strong></div>
+  <button class="help-link" id="helpBtn">ⓘ <span>Hướng dẫn</span></button>
+</header>
+
+<main>
+  <section id="homeView">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">TRUNG TÂM NGOẠI NGỮ – TIN HỌC</p>
+        <h1>Tra cứu danh sách thí sinh dự thi</h1>
+        <p>Tra cứu nhanh thông tin thí sinh theo từng kỳ thi.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>📚</span><span>🎓</span><span>✓</span></div>
+    </section>
+    <section class="exam-grid" id="examGrid" aria-label="Các danh sách kỳ thi"></section>
+    <aside class="notice"><span>ⓘ</span><p><strong>Lưu ý:</strong> Chỉ tra cứu được danh sách đối với các kỳ thi đang mở lớp.</p></aside>
+  </section>
+
+  <section id="listView" class="hidden">
+    <div class="list-top"><button class="back-btn" id="backBtn">← Trang chủ</button><span>›</span><span id="crumbName"></span></div>
+    <div class="list-heading">
+      <div><p class="eyebrow">DANH SÁCH DỰ THI</p><h1 id="listTitle"></h1></div>
+      <span class="count-pill" id="countPill">0 thí sinh</span>
+    </div>
+    <div class="toolbar">
+      <label class="searchbox">⌕ <input id="searchInput" type="search" placeholder="Tìm theo họ và tên..." autocomplete="off"></label>
+      <select id="classFilter" aria-label="Lọc theo lớp"><option value="">Tất cả lớp</option></select>
+      <button class="reset-btn" id="resetBtn">↻ Đặt lại</button>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>STT</th><th>HỌ VÀ TÊN</th><th>SBD</th><th>LỚP</th><th></th></tr></thead><tbody id="candidateRows"></tbody></table>
+      <div class="empty hidden" id="emptyState">Không tìm thấy thí sinh phù hợp.</div>
+    </div>
+    <div class="pagination"><span id="pageInfo"></span><div id="pageButtons"></div></div>
+  </section>
+</main>
+
+<div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailName">
+  <section class="modal">
+    <div class="modal-head"><h2>▣ &nbsp;Thông tin thí sinh</h2><button id="closeModal" aria-label="Đóng">×</button></div>
+    <div class="profile"><div class="avatar">♙</div><h2 id="detailName"></h2></div>
+    <dl id="detailFields"></dl>
+    <div class="modal-actions"><button class="primary-btn" id="doneModal">Đóng</button></div>
+  </section>
+</div>
+<div class="toast hidden" id="toast"></div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
